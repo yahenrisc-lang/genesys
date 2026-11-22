@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garanties Assistance Auto - Démo</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #1c2333; --muted: #5d6679;
+    --line: #e3e6ee; --accent: #2b4acb; --ok: #1a7f4b; --no: #a3a9b8;
+    --c1: #5d6679; --c2: #2b4acb; --c3: #b4570a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151d; --card: #1a1f2b; --text: #e8ebf2; --muted: #9aa3b5;
+      --line: #2a3142; --accent: #7b93ff; --ok: #4cc38a; --no: #5a6275;
+      --c1: #9aa3b5; --c2: #7b93ff; --c3: #f0a35e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .banner { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c3);
+            border-radius: 8px; padding: 10px 14px; font-size: .9rem; color: var(--muted); margin-bottom: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; border-top: 4px solid var(--c); }
+  .card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+  .card ul { margin: 0; padding-left: 18px; font-size: .92rem; }
+  .essentiel { --c: var(--c1); } .confort { --c: var(--c2); } .premium { --c: var(--c3); }
+  .tablewrap { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: .93rem; }
+  th { font-weight: 600; background: color-mix(in srgb, var(--card) 88%, var(--accent)); }
+  tr:last-child td { border-bottom: 0; }
+  .ok { color: var(--ok); font-weight: 600; } .no { color: var(--no); }
+  h3 { margin: 28px 0 8px; font-size: 1.05rem; }
+  .note { color: var(--muted); font-size: .88rem; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Garanties d'assistance auto</h1>
+  <p class="sub">Comparatif des niveaux de couverture (exemple pour la démonstration)</p>
+  <div class="banner">Données <strong>fictives</strong> créées pour une démonstration technique. Elles ne constituent pas les garanties contractuelles réelles d'IMA ou de ses partenaires.</div>
+
+  <section class="cards">
+    <article class="card essentiel">
+      <h2>Essentiel</h2>
+      <p>Les bases pour être dépanné.</p>
+      <ul><li>Dépannage sur place</li><li>Remorquage jusqu'à 30 km</li></ul>
+    </article>
+    <article class="card confort">
+      <h2>Confort</h2>
+      <p>Une mobilité préservée.</p>
+      <ul><li>Dépannage 0 km</li><li>Remorquage jusqu'à 100 km</li><li>Véhicule de remplacement 3 jours</li></ul>
+    </article>
+    <article class="card premium">
+      <h2>Premium</h2>
+      <p>Prise en charge prioritaire.</p>
+      <ul><li>Dépannage 0 km</li><li>Remorquage sans limite de distance</li><li>Véhicule de remplacement 7 jours</li><li>Hébergement et rapatriement</li></ul>
+    </article>
+  </section>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Prestation</th><th>Essentiel</th><th>Confort</th><th>Premium</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Dépannage sur place</td><td class="ok">Oui</td><td class="ok">Oui</td><td class="ok">Oui</td></tr>
+        <tr><td>Franchise kilométrique</td><td>25 km</td><td class="ok">0 km</td><td class="ok">0 km</td></tr>
+        <tr><td>Remorquage</td><td>30 km</td><td>100 km</td><td class="ok">Sans limite</td></tr>
+        <tr><td>Véhicule de remplacement</td><td class="no">Non</td><td>3 jours</td><td>7 jours</td></tr>
+        <tr><td>Hébergement</td><td class="no">Non</td><td class="no">Non</td><td class="ok">Oui</td></tr>
+        <tr><td>Rapatriement des passagers</td><td class="no">Non</td><td class="no">Non</td><td class="ok">Oui</td></tr>
+        <tr><td>Bonus de priorité de routage</td><td>0</td><td>+5</td><td>+10</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Priorité de traitement par motif d'appel</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Motif</th><th>Priorité de base</th><th>Compétence requise</th></tr></thead>
+      <tbody>
+        <tr><td>Accident</td><td>90</td><td>IMA_assistance_accident</td></tr>
+        <tr><td>Remorquage</td><td>80</td><td>IMA_assistance_remorquage</td></tr>
+        <tr><td>Autre</td><td>40</td><td>IMA_assistance_autre</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">La priorité finale = priorité de base + bonus du niveau de garantie (voir tableau ci-dessus).</p>
+</main>
+</body>
+</html>
