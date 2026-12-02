@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDJ – Jeux et paris en cours</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--txt:#1b2437;--mut:#6b7590;--brd:#dfe4ee;--acc:#0a3d91;--acc2:#e4002b}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt);padding:12px}
+h1{font-size:18px;margin:0 0 2px;color:var(--acc)}
+.sub{color:var(--mut);font-size:12px;margin-bottom:10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input{flex:1;min-width:160px;padding:8px 10px;border:1px solid var(--brd);border-radius:8px;font-size:14px}
+.tabs button{border:1px solid var(--brd);background:var(--card);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:13px}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.card b{font-size:15px}
+.tag{align-self:flex-start;font-size:11px;padding:2px 8px;border-radius:999px;background:#e8eefb;color:var(--acc)}
+.tag.live{background:#ffe6ea;color:var(--acc2);font-weight:600}
+.d{color:var(--mut);font-size:12px}
+.card a{margin-top:auto;font-size:12px;color:var(--acc);text-decoration:none;font-weight:600}
+.card a:hover{text-decoration:underline}
+.note{font-size:12px;color:var(--mut);margin-top:14px;border-top:1px solid var(--brd);padding-top:8px}
+</style>
+</head>
+<body>
+<h1>FDJ – Jeux &amp; paris en cours</h1>
+<div class="sub" id="maj"></div>
+<div class="bar">
+  <input id="q" placeholder="Rechercher un jeu…">
+  <div class="tabs" id="tabs"></div>
+</div>
+<div id="out"></div>
+<div class="note">Les montants de cagnotte et les rencontres ouvertes évoluent en continu : utilisez les liens « Voir sur fdj.fr » pour les valeurs officielles. Pour mettre à jour cette page, modifiez uniquement les tableaux JEUX et PARIS_OUVERTS ci-dessous. Jeu d’argent : 18+ ans, jouer comporte des risques (joueurs-info-service.fr).</div>
+
+<script>
+// ===== À METTRE À JOUR =====
+var MAJ = "02/12/2026";
+// statut: "live" = mis en avant (ex. tirage spécial) ; info = texte libre affiché sur la carte
+var JEUX = [
+ {cat:"Jeux de tirage", nom:"Loto", info:"Tirages lundi, mercredi, samedi", url:"https://www.fdj.fr/jeux-de-tirage/loto"},
+ {cat:"Jeux de tirage", nom:"Super Loto / Grand Loto", info:"Tirages événementiels", url:"https://www.fdj.fr/jeux-de-tirage/loto"},
+ {cat:"Jeux de tirage", nom:"EuroMillions – My Million", info:"Tirages mardi et vendredi", url:"https://www.fdj.fr/jeux-de-tirage/euromillions-my-million"},
+ {cat:"Jeux de tirage", nom:"EuroDreams", info:"Tirages lundi et jeudi", url:"https://www.fdj.fr/jeux-de-tirage/eurodreams"},
+ {cat:"Jeux de tirage", nom:"Keno", info:"Tirages quotidiens", url:"https://www.fdj.fr/jeux-de-tirage/keno"},
+ {cat:"Jeux de tirage", nom:"Amigo", info:"Tirages en points de vente", url:"https://www.fdj.fr/jeux-de-tirage/amigo"},
+ {cat:"Jeux de tirage", nom:"Crescendo", info:"Mise 1 € – jackpot mini 100 000 €", url:"https://www.fdj.fr/jeux-de-tirage"},
+ {cat:"Jeux de grattage", nom:"Illiko (grattage)", info:"Gamme de tickets : Chiffre d’Or, Perle Rare, Mots croisés…", url:"https://www.fdj.fr/jeux-illiko"},
+ {cat:"Jeux de grattage", nom:"Jeux instantanés en ligne", info:"Instant EuroMillions, Astro, Casse-Cash, Bubblecaster…", url:"https://www.fdj.fr/jeux-illiko"},
+ {cat:"Paris sportifs", nom:"Parions Sport – Football", info:"Paris sur matchs et cotes", url:"https://www.enligne.parionssport.fdj.fr/"},
+ {cat:"Paris sportifs", nom:"Parions Sport – Autres sports", info:"Tennis, basket, rugby, e-sport…", url:"https://www.enligne.parionssport.fdj.fr/"},
+ {cat:"Paris sportifs", nom:"Parions Sport Point de Vente", info:"Paris en points de vente", url:"https://www.fdj.fr/parions-sport"},
+ {cat:"Paris hippiques", nom:"Parions Sport Hippique / Paris hippiques", info:"Courses du jour", url:"https://www.fdj.fr"}
+];
+// Ajoutez ici vos paris/tirages ouverts du moment (copier depuis fdj.fr)
+var PARIS_OUVERTS = [
+ {nom:"EuroMillions – Supertirage", info:"Vendredi 04/12/2026 – cagnotte garantie annoncée : 130 M€ (à confirmer sur fdj.fr)", url:"https://www.fdj.fr/jeux-de-tirage/euromillions-my-million", live:true},
+ {nom:"Loto – prochain tirage", info:"Voir cagnotte à jour sur fdj.fr", url:"https://www.fdj.fr/jeux-de-tirage/loto", live:true},
+ {nom:"Keno – tirage en cours", info:"Tirages quotidiens, mise ouverte jusqu’au prochain tirage", url:"https://www.fdj.fr/jeux-de-tirage/keno", live:true},
+ {nom:"Parions Sport – matchs à venir", info:"Voir les rencontres et cotes ouvertes", url:"https://www.enligne.parionssport.fdj.fr/", live:true}
+];
+// ===== FIN =====
+
+var cats=["Tous","Paris ouverts"].concat(JEUX.map(function(j){return j.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var cur="Tous",tabs=document.getElementById("tabs"),out=document.getElementById("out"),q=document.getElementById("q");
+document.getElementById("maj").textContent="Mis à jour le "+MAJ;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function card(x,tag,live){return '<div class="card"><span class="tag'+(live?' live':'')+'">'+esc(tag)+'</span><b>'+esc(x.nom)+'</b><span class="d">'+esc(x.info||"")+'</span><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Voir sur fdj.fr →</a></div>'}
+function render(){
+  var t=q.value.toLowerCase(),h="";
+  function m(x){return !t||(x.nom+" "+(x.info||"")).toLowerCase().indexOf(t)>-1}
+  if(cur==="Tous"||cur==="Paris ouverts"){
+    var p=PARIS_OUVERTS.filter(m);
+    if(p.length)h+='<h2>Paris &amp; tirages ouverts en cours</h2><div class="grid">'+p.map(function(x){return card(x,"Ouvert",x.live)}).join("")+'</div>';
+  }
+  if(cur!=="Paris ouverts"){
+    cats.slice(2).forEach(function(c){
+      if(cur!=="Tous"&&cur!==c)return;
+      var l=JEUX.filter(function(j){return j.cat===c&&m(j)});
+      if(l.length)h+='<h2>'+esc(c)+'</h2><div class="grid">'+l.map(function(x){return card(x,c)}).join("")+'</div>';
+    });
+  }
+  out.innerHTML=h||'<p class="d">Aucun résultat.</p>';
+}
+cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){cur=c;[].forEach.call(tabs.children,function(x){x.className=x===b?"on":""});render()};if(c===cur)b.className="on";tabs.appendChild(b)});
+q.oninput=render;render();
+</script>
+</body>
+</html>
